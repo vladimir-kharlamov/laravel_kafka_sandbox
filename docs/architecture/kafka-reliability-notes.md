@@ -144,11 +144,14 @@ This preserves order for one logical entity, for example one order or one user.
 Multiple dispatcher workers must not process the same shard at the same time.
 Use PostgreSQL row-level locking on outbox_offsets.
 Recommended locking strategy:
+```sql
 SELECT *
 FROM outbox_offsets
 ORDER BY shard_id
 FOR UPDATE SKIP LOCKED
 LIMIT 1;
+```
+
 Meaning:
 FOR UPDATE locks selected offset row.
 SKIP LOCKED allows other workers to skip already locked shards.
@@ -303,13 +306,17 @@ Integer.
 payload
 Business data.
 Recommended example shape:
-event_id: UUID
-event_type: orders.created
-aggregate_type: order
-aggregate_id: 123
-occurred_at: ISO-8601 timestamp
-schema_version: 1
-payload: order-specific JSON
+```json
+{
+  "event_id": "uuid",
+  "event_type": "orders.created",
+  "aggregate_type": "order",
+  "aggregate_id": 123,
+  "occurred_at": "ISO-8601 timestamp",
+  "schema_version": 1,
+  "payload": "order-specific JSON"
+}
+```
 20. Retry and DLQ
 Consumer failures must not block the whole topic forever.
 The project should support:

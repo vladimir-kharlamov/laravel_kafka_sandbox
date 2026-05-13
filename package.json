@@ -1,0 +1,10 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "echo \"No frontend build configured yet\"",
+        "dev": "echo \"No frontend dev server configured yet\""
+    },
+    "devDependencies": {}
+}
+

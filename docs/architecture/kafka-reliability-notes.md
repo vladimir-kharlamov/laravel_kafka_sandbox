@@ -176,6 +176,27 @@ partitioning behavior.
 Recommended first client to evaluate:
 ext-rdkafka / php-rdkafka
 Laravel wrappers may be added later, but low-level behavior must be understood first.
+
+Current selected producer client:
+ext-rdkafka / php-rdkafka is available in the Docker app image.
+Detected local versions:
+php-rdkafka extension 6.0.5.
+librdkafka runtime 2.0.2.
+
+Current producer guarantee:
+PostgreSQL outbox plus Kafka delivery confirmation plus idempotent consumer.
+Kafka transactions are not implemented in the current producer abstraction.
+Do not treat this as exactly-once end-to-end delivery.
+
+Selected client capabilities:
+- delivery reports: supported through RdKafka\Conf::setDrMsgCb;
+- flush timeout: supported through RdKafka\Producer::flush(timeout_ms);
+- idempotent producer support: configured with enable.idempotence=true, acks=all, and retries;
+- transaction support: transaction methods exist on RdKafka\Producer, but this project does not use them yet;
+- headers support: supported through RdKafka\ProducerTopic::producev headers;
+- custom message key support: supported through producev key;
+- custom partitioning key: represented as message key and partitioning_key header for the dispatcher producer path.
+
 12. Kafka Transactions
 Kafka transactional API is useful when supported properly by the client.
 However, the project must not fake Kafka transaction support.

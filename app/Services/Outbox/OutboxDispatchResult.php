@@ -49,7 +49,7 @@ class OutboxDispatchResult
     /**
      * @param array<int, array<string, mixed>> $failures
      */
-    public static function failed(int $shardId, int $selectedCount, int $lastProcessedId, array $failures): self
+    public static function failure(int $shardId, int $selectedCount, int $lastProcessedId, array $failures): self
     {
         return new self(
             shardId: $shardId,

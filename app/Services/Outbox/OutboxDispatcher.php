@@ -66,7 +66,7 @@ class OutboxDispatcher
                     'failures' => $produceResult->failures(),
                 ]);
 
-                return OutboxDispatchResult::failed(
+                return OutboxDispatchResult::failure(
                     shardId: (int) $offset->shard_id,
                     selectedCount: $messages->count(),
                     lastProcessedId: (int) $offset->last_processed_id,

@@ -240,6 +240,15 @@ basic outbox dispatching;
 good for understanding the flow.
 Limitation:
 may not be safe against out-of-order PostgreSQL commits unless extra safeguards are added.
+Current v1 dispatcher uses this simple per-shard offset mode:
+lock one outbox_offsets row with FOR UPDATE SKIP LOCKED;
+read outbox_messages for that shard where id > last_processed_id;
+send the selected batch to Kafka;
+advance only outbox_offsets.last_processed_id after Kafka delivery confirmation.
+It does not update outbox_messages rows and does not use NEW/SENT/PROCESSING statuses.
+Known limitation:
+this mode can still miss an older outbox row that commits after a newer row has already advanced the shard offset.
+Txid-safe or visibility-aware dispatching is required before treating this as fully protected against out-of-order PostgreSQL commits.
 Mode 2: txid-safe mode.
 Purpose:
 test advanced reliability;
